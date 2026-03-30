@@ -1,1 +1,1 @@
-Built with .NET 9 | Wiki maintained with [Claude Code](https://claude.ai/claude-code)
+Made with ❤️ by [Jonathan Peris](https://jonathanperis.github.io/) | Claude Code
