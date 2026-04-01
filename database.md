@@ -1,6 +1,6 @@
 # Database
 
-Cpnucleo uses **PostgreSQL 16.7** as its primary database, accessed via two parallel data access strategies: **EF Core** (for the REST API) and **Dapper** (for the gRPC server).
+Cpnucleo uses PostgreSQL 16.7 as its primary database, accessed via two parallel data access strategies: EF Core (for the REST API) and Dapper (for the gRPC server).
 
 ---
 
@@ -35,7 +35,8 @@ db:
     -c full_page_writes=0
 ```
 
-**Performance flags** (optimized for development speed over durability):
+Performance flags (optimized for development speed over durability):
+
 - `checkpoint_timeout=600` -- less frequent checkpoints
 - `max_wal_size=4096` -- larger WAL before checkpoint
 - `synchronous_commit=0` -- async commits
@@ -100,6 +101,7 @@ Contains the full DDL schema generated from EF Core migrations. Creates all tabl
 ### Indexes
 
 All tables have indexes on:
+
 - `CreatedAt` -- for Delta middleware timestamp queries
 - Foreign key columns -- for join performance
 
@@ -155,12 +157,12 @@ This enables `If-Modified-Since` / `304 Not Modified` responses using PostgreSQL
 
 `DapperRepository<T>` provides CRUD operations via raw SQL:
 
-- **GetByIdAsync** -- `SELECT * FROM "Table" WHERE "Id" = @Id AND "Active" = true`
-- **GetAllAsync** -- Paginated query with `OFFSET/LIMIT`, configurable sort column with SQL injection protection
-- **AddAsync** -- `INSERT INTO ... RETURNING "Id"` with reflection-based column mapping
-- **UpdateAsync** -- `UPDATE ... SET ... WHERE "Id" = @Id`
-- **DeleteAsync** -- Hard delete (for gRPC operations)
-- **ExistsAsync** -- `SELECT EXISTS(...)` check
+- `GetByIdAsync` -- `SELECT * FROM "Table" WHERE "Id" = @Id AND "Active" = true`
+- `GetAllAsync` -- Paginated query with `OFFSET/LIMIT`, configurable sort column with SQL injection protection
+- `AddAsync` -- `INSERT INTO ... RETURNING "Id"` with reflection-based column mapping
+- `UpdateAsync` -- `UPDATE ... SET ... WHERE "Id" = @Id`
+- `DeleteAsync` -- Hard delete (for gRPC operations)
+- `ExistsAsync` -- `SELECT EXISTS(...)` check
 
 ### Performance Optimizations
 
@@ -190,7 +192,7 @@ public interface IUnitOfWork
 
 ## Fake Data Generation
 
-The Infrastructure layer includes a `FakeDataHelper` that uses the **Bogus** library to generate realistic test data. When `CreateFakeData=true` is set in configuration:
+The Infrastructure layer includes a `FakeDataHelper` that uses the Bogus library to generate realistic test data. When `CreateFakeData=true` is set in configuration:
 
 1. Bogus generates fake data for all entities
 2. Outputs SQL/CSV dump files

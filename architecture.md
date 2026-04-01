@@ -1,6 +1,6 @@
 # Architecture
 
-Cpnucleo follows **Clean Architecture** principles with strict layer separation enforced by automated architecture tests (NetArchTest). The system implements a **CQRS-like dual strategy** where the REST API and gRPC server use different data access technologies against the same PostgreSQL database.
+Cpnucleo follows Clean Architecture principles with strict layer separation enforced by automated architecture tests (NetArchTest). The system implements a CQRS-like dual strategy where the REST API and gRPC server use different data access technologies against the same PostgreSQL database.
 
 ---
 
@@ -26,7 +26,7 @@ Cpnucleo follows **Clean Architecture** principles with strict layer separation 
 
 ## Domain Layer (`src/Domain`)
 
-The innermost layer with **zero external dependencies**. Architecture tests verify that Domain does not depend on EF Core, Dapper, Npgsql, or any presentation project.
+The innermost layer with zero external dependencies. Architecture tests verify that Domain does not depend on EF Core, Dapper, Npgsql, or any presentation project.
 
 ### Entities
 
@@ -43,7 +43,7 @@ public abstract class BaseEntity
 }
 ```
 
-Each entity is `sealed` and uses **static factory methods** for creation, updates, and soft deletes:
+Each entity is `sealed` and uses static factory methods for creation, updates, and soft deletes:
 
 - `Create(...)` -- initializes a new entity with `Active = true`
 - `Update(...)` -- modifies fields and sets `UpdatedAt`
@@ -77,7 +77,7 @@ Entities are annotated with `[Table("...")]` for Dapper's advanced repository to
 
 ## Infrastructure Layer (`src/Infrastructure`)
 
-Implements data access with **two strategies** side by side:
+Implements data access with two strategies side by side:
 
 ### EF Core (used by WebApi and IdentityApi)
 
@@ -97,6 +97,7 @@ Implements data access with **two strategies** side by side:
 ### Dependency Injection
 
 `DependencyInjection.AddInfrastructure()` registers:
+
 - `IApplicationDbContext` as `ApplicationDbContext` (EF Core, scoped)
 - `NpgsqlConnection` (Dapper basic, scoped)
 - `IProjectRepository` as `ProjectRepository` (Dapper specialized, scoped)
@@ -109,8 +110,8 @@ Implements data access with **two strategies** side by side:
 
 ### WebApi (`src/WebApi`)
 
-- **FastEndpoints** for REST API with Swagger/OpenAPI documentation
-- Uses **EF Core** via `IApplicationDbContext` for data access
+- FastEndpoints for REST API with Swagger/OpenAPI documentation
+- Uses EF Core via `IApplicationDbContext` for data access
 - Rate limiting: 50 requests/minute per IP with fixed-window partitioning
 - Kiota-based API client generation (C# and TypeScript)
 - Middleware: `ElapsedTimeMiddleware`, `ErrorHandlingMiddleware`
@@ -118,8 +119,8 @@ Implements data access with **two strategies** side by side:
 
 ### GrpcServer (`src/GrpcServer`)
 
-- **FastEndpoints.Messaging.Remote** for gRPC-style command/handler pattern
-- Uses **Dapper** via `IUnitOfWork` for data access
+- FastEndpoints.Messaging.Remote for gRPC-style command/handler pattern
+- Uses Dapper via `IUnitOfWork` for data access
 - HTTP/2 on port 5021 for gRPC transport
 - Command/Result pattern via `GrpcServer.Contracts`
 - All 11 entities have 5 handlers each: Create, GetById, List, Remove, Update (55 handlers total)
@@ -159,7 +160,7 @@ Both implementations share the same Domain entities and PostgreSQL database.
 
 ## Dependency Rules (Enforced by Architecture Tests)
 
-- Domain depends on **nothing** (no EF Core, no Dapper, no Npgsql)
+- Domain depends on nothing (no EF Core, no Dapper, no Npgsql)
 - Infrastructure depends only on Domain
 - GrpcServer.Contracts depends only on Domain
 - WebApi does not depend on GrpcServer

@@ -1,8 +1,6 @@
-# Cpnucleo
+# cpnucleo
 
-**Cpnucleo** is a project management and task tracking system built with .NET 9, demonstrating modern software architecture patterns including Clean Architecture, Domain-Driven Design (DDD), and CQRS with dual implementation strategies (REST + gRPC).
-
-The system manages organizations, projects, assignments, workflows, users, appointments, impediments, and their relationships, providing both a REST API (via FastEndpoints + EF Core) and a gRPC server (via FastEndpoints Remote Messaging + Dapper) for data access.
+Cpnucleo is a project management and task tracking system built with .NET 10, demonstrating Clean Architecture, Domain-Driven Design, and a CQRS-like dual data access strategy with REST (FastEndpoints + EF Core) and gRPC (FastEndpoints Remote Messaging + Dapper) against the same PostgreSQL database.
 
 ---
 
@@ -23,17 +21,17 @@ The system manages organizations, projects, assignments, workflows, users, appoi
 
 ## Key Features
 
-- **Clean Architecture** with strict layer dependency enforcement (validated by architecture tests)
-- **Dual data access**: EF Core for the REST API, Dapper with Unit of Work for the gRPC server
-- **FastEndpoints** for both REST endpoints and gRPC-style remote command handling
-- **JWT authentication** via the dedicated Identity API
-- **Rate limiting** with fixed-window partitioning per IP
-- **OpenTelemetry** observability with Application Insights and Grafana LGTM stack
-- **NGINX** reverse proxy with load balancing across multiple WebApi instances
-- **Docker Compose** configurations for development, default, and production environments
-- **AOT/Trim/ExtraOptimize** build options for production-optimized containers
-- **Blazor Server + WebAssembly** frontend with MudBlazor UI components
-- **Automated CI/CD** with GitHub Actions deploying to Azure Web Apps
+- Clean Architecture with strict layer dependency enforcement validated by 25+ architecture tests
+- Dual data access: EF Core for the REST API, Dapper with Unit of Work for the gRPC server
+- FastEndpoints for both REST endpoints and gRPC-style remote command handling
+- JWT authentication via the dedicated Identity API with PBKDF2-hashed credentials
+- Rate limiting with fixed-window partitioning per IP (50/min WebApi, 10/min IdentityApi)
+- OpenTelemetry observability with OTLP export and optional Grafana LGTM stack
+- NGINX reverse proxy with least-connection load balancing across multiple WebApi instances
+- Docker Compose configurations for development, default, and production environments
+- AOT, Trim, and ExtraOptimize build options for production-optimized containers
+- Blazor Server + WebAssembly frontend with MudBlazor UI components
+- Automated CI/CD with GitHub Actions deploying to Azure Web Apps via GHCR
 
 ---
 

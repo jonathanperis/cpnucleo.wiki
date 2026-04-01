@@ -8,15 +8,15 @@ Cpnucleo has three test projects covering architecture validation, unit testing,
 
 | Project | Framework | Focus | Key Libraries |
 |---------|-----------|-------|--------------|
-| Architecture.Tests | xUnit 2.9 | Clean Architecture rules | NetArchTest.Rules 1.3.2, FluentAssertions 8.7.1 |
-| WebApi.Unit.Tests | NUnit 4.2 | Endpoint unit tests | FakeItEasy 8.3.0, Shouldly 4.2.1, FastEndpoints 7.0.1 |
-| WebApi.Integration.Tests | xUnit v3 3.1 | End-to-end endpoint tests | FastEndpoints.Testing 7.0.1, Shouldly 4.3.0 |
+| Architecture.Tests | xUnit | Clean Architecture rules | NetArchTest.Rules, FluentAssertions |
+| WebApi.Unit.Tests | NUnit | Endpoint unit tests | FakeItEasy, Shouldly, FastEndpoints |
+| WebApi.Integration.Tests | xUnit v3 | End-to-end endpoint tests | FastEndpoints.Testing, Shouldly |
 
 ---
 
 ## Architecture Tests (`test/Architecture.Tests/`)
 
-These tests enforce Clean Architecture dependency rules at build time using **NetArchTest** and **FluentAssertions**. They run as part of both the PR build check and the release pipeline.
+These tests enforce Clean Architecture dependency rules at build time using NetArchTest and FluentAssertions. They run as part of both the PR build check and the release pipeline.
 
 ### Layer Dependency Tests
 
@@ -71,7 +71,7 @@ These tests enforce Clean Architecture dependency rules at build time using **Ne
 
 ## Unit Tests (`test/WebApi.Unit.Tests/`)
 
-Unit tests for WebApi endpoints using **NUnit** with **FakeItEasy** for mocking and **Shouldly** for assertions.
+Unit tests for WebApi endpoints using NUnit with FakeItEasy for mocking and Shouldly for assertions.
 
 ### Structure
 
@@ -85,19 +85,19 @@ WebApi.Unit.Tests/
 
 ### Key Libraries
 
-| Library | Version | Purpose |
-|---------|---------|---------|
-| NUnit | 4.2.2 | Test framework |
-| FakeItEasy | 8.3.0 | Mocking framework |
-| Shouldly | 4.2.1 | Assertion library |
-| FastEndpoints | 7.0.1 | Endpoint testing support |
-| coverlet.collector | 6.0.2 | Code coverage |
+| Library | Purpose |
+|---------|---------|
+| NUnit | Test framework |
+| FakeItEasy | Mocking framework |
+| Shouldly | Assertion library |
+| FastEndpoints | Endpoint testing support |
+| coverlet.collector | Code coverage |
 
 ---
 
 ## Integration Tests (`test/WebApi.Integration.Tests/`)
 
-Integration tests that exercise the full request pipeline using **FastEndpoints.Testing** and **xUnit v3**.
+Integration tests that exercise the full request pipeline using FastEndpoints.Testing and xUnit v3.
 
 ### Structure
 
@@ -114,12 +114,12 @@ WebApi.Integration.Tests/
 
 ### Key Libraries
 
-| Library | Version | Purpose |
-|---------|---------|---------|
-| xUnit v3 | 3.1.0 | Test framework |
-| FastEndpoints.Testing | 7.0.1 | In-memory test server for FastEndpoints |
-| Shouldly | 4.3.0 | Assertion library |
-| Microsoft.NET.Test.Sdk | 18.0.0 | Test SDK |
+| Library | Purpose |
+|---------|---------|
+| xUnit v3 | Test framework |
+| FastEndpoints.Testing | In-memory test server for FastEndpoints |
+| Shouldly | Assertion library |
+| Microsoft.NET.Test.Sdk | Test SDK |
 
 ### Prerequisites
 
@@ -130,7 +130,7 @@ docker compose up db -d --build --force-recreate
 sleep 30
 ```
 
-> **Note:** Integration tests are currently commented out in CI workflows and are run manually.
+> Integration tests are currently commented out in CI workflows and are run manually.
 
 ---
 
@@ -139,21 +139,19 @@ sleep 30
 ### Run All Tests
 
 ```bash
-dotnet test cpnucleo.sln
+dotnet test cpnucleo.slnx
 ```
 
 ### Run Architecture Tests Only
 
 ```bash
-cd test/Architecture.Tests
-dotnet test
+dotnet test test/Architecture.Tests/
 ```
 
 ### Run Unit Tests Only
 
 ```bash
-cd test/WebApi.Unit.Tests
-dotnet test
+dotnet test test/WebApi.Unit.Tests/
 ```
 
 ### Run Integration Tests (requires running database)
@@ -164,8 +162,7 @@ docker compose up db -d
 sleep 30
 
 # Run integration tests
-cd test/WebApi.Integration.Tests
-dotnet test
+dotnet test test/WebApi.Integration.Tests/
 ```
 
 ### Run with Code Coverage
@@ -180,7 +177,7 @@ dotnet test --collect:"XPlat Code Coverage"
 
 Architecture tests run automatically in both CI workflows:
 
-- **build-check.yml** (PR): Runs architecture tests for each service (WebApi, GrpcServer, IdentityApi, WebClient)
-- **main-release.yml** (push to main): Runs architecture tests before building Docker images
+- **build-check.yml** (PR): runs architecture tests for each service (WebApi, GrpcServer, IdentityApi, WebClient)
+- **main-release.yml** (push to main): runs architecture tests before building Docker images
 
 Unit and integration tests are configured in the workflows but currently commented out, pending further setup.

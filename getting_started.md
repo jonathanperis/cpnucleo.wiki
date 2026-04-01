@@ -4,7 +4,7 @@
 
 | Tool | Version | Notes |
 |------|---------|-------|
-| .NET SDK | 9.0.202+ | Specified in `global.json` with `latestMajor` roll-forward |
+| .NET SDK | 10.0.102+ | Specified in `global.json` with `latestMinor` roll-forward |
 | Docker | Latest | For running with Docker Compose |
 | Docker Compose | v2+ | Bundled with Docker Desktop |
 | PostgreSQL | 16.7 | Provided via Docker; only needed if running locally without Docker |
@@ -22,25 +22,25 @@ cd cpnucleo
 
 ## Run with Docker Compose (Recommended)
 
-### Development Mode
-
-Development mode builds from source with debug configuration and includes an OpenTelemetry/Grafana LGTM stack for observability:
-
-```bash
-docker compose -f compose.yaml -f compose.override.yaml up --build
-```
-
 ### Default Mode (Pre-built Images)
 
-Uses pre-built images from Docker Hub:
+Uses pre-built images from GHCR:
 
 ```bash
 docker compose up
 ```
 
+### Development Mode
+
+Builds from source with debug configuration and includes an OpenTelemetry/Grafana LGTM stack for observability:
+
+```bash
+docker compose -f compose.yaml -f compose.override.yaml up --build
+```
+
 ### Production Mode
 
-Production mode uses pre-built images with resource reservations, restart policies, and structured JSON logging:
+Uses pre-built images with resource reservations, restart policies, and structured JSON logging:
 
 ```bash
 docker compose -f compose.yaml -f compose.prod.yaml up -d
@@ -102,7 +102,7 @@ OTEL_METRIC_EXPORT_INTERVAL=5000
 ### 3. Build the Solution
 
 ```bash
-dotnet build cpnucleo.sln
+dotnet build cpnucleo.slnx
 ```
 
 ### 4. Run the Services

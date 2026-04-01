@@ -4,9 +4,8 @@
 
 ```
 cpnucleo/
-├── cpnucleo.sln                          # Solution file
-├── cpnucleo.slnx                         # XML solution file
-├── global.json                           # .NET SDK version (9.0.202)
+├── cpnucleo.slnx                         # Solution file
+├── global.json                           # .NET SDK version (10.0.102)
 ├── compose.yaml                          # Docker Compose (default/base)
 ├── compose.override.yaml                 # Docker Compose (development overrides)
 ├── compose.prod.yaml                     # Docker Compose (production overrides)
@@ -245,7 +244,7 @@ Validates Clean Architecture dependency rules using NetArchTest.
 ```
 Architecture.Tests/
 ├── Architecture.Tests.csproj             # xUnit, NetArchTest.Rules, FluentAssertions
-├── ArchitectureTests.cs                  # 20+ architecture validation tests
+├── ArchitectureTests.cs                  # 25+ architecture validation tests
 ├── Usings.cs
 └── README.md
 ```

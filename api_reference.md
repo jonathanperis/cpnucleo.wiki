@@ -1,6 +1,6 @@
 # API Reference
 
-Cpnucleo exposes three API services: the **WebApi** (REST), the **IdentityApi** (authentication), and the **GrpcServer** (gRPC command handling).
+Cpnucleo exposes three API services: the WebApi (REST), the IdentityApi (authentication), and the GrpcServer (gRPC command handling).
 
 ---
 
@@ -82,7 +82,7 @@ Content-Type: application/json
 
 ### Data Access
 
-All WebApi endpoints use **EF Core** via `IApplicationDbContext` for database operations. Endpoints inject the context directly:
+All WebApi endpoints use EF Core via `IApplicationDbContext` for database operations. Endpoints inject the context directly:
 
 ```csharp
 public class Endpoint(IApplicationDbContext dbContext) : Endpoint<Request, Response>
@@ -168,7 +168,7 @@ Returned when credentials are invalid.
 
 ## GrpcServer -- Remote Command Handling
 
-The GrpcServer uses **FastEndpoints.Messaging.Remote** to handle commands over HTTP/2 gRPC transport.
+The GrpcServer uses FastEndpoints.Messaging.Remote to handle commands over HTTP/2 gRPC transport.
 
 ### Ports
 
@@ -195,11 +195,11 @@ Each of the 11 entities has these 5 commands:
 | `Remove{Entity}Command` | Soft delete |
 | `Update{Entity}Command` | Update fields |
 
-**Total: 55 registered command handlers.**
+Total: 55 registered command handlers.
 
 ### Data Access
 
-All gRPC handlers use **Dapper** via `IUnitOfWork` for database operations, providing transactional support with explicit `BeginTransactionAsync`, `CommitAsync`, and `RollbackAsync`.
+All gRPC handlers use Dapper via `IUnitOfWork` for database operations, providing transactional support with explicit `BeginTransactionAsync`, `CommitAsync`, and `RollbackAsync`.
 
 ### Handler Registration
 
@@ -232,7 +232,7 @@ All services also respond to `GET /` with `"Hello World!"`.
 
 ---
 
-## Authentication Flow (Planned)
+## Authentication Flow
 
 JWT authentication is configured but currently commented out in WebApi and GrpcServer. The IdentityApi is fully functional for token generation. When enabled:
 
