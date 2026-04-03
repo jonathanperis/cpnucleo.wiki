@@ -92,7 +92,7 @@ Contains the full DDL schema generated from EF Core migrations. Creates all tabl
 
 | Column | Type | Description |
 |--------|------|-------------|
-| Id | uuid | Primary key (generated via `Guid.NewGuid()`) |
+| Id | uuid | Primary key (generated via `Guid.CreateVersion7()`) |
 | CreatedAt | timestamp with time zone | Record creation time |
 | UpdatedAt | timestamp with time zone (nullable) | Last update time |
 | DeletedAt | timestamp with time zone (nullable) | Soft delete time |

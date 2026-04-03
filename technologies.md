@@ -12,12 +12,12 @@
 
 | Technology | Version | Purpose |
 |-----------|---------|---------|
-| FastEndpoints | 7.2.0 | REST endpoint framework (WebApi, IdentityApi) |
+| FastEndpoints | 8.1.0 | REST endpoint framework (WebApi, IdentityApi) |
 | FastEndpoints.Swagger | 7.2.0 | OpenAPI/Swagger documentation |
-| FastEndpoints.Security | 7.2.0 | JWT token generation and validation (IdentityApi) |
-| FastEndpoints.Messaging.Remote | 7.2.0 | gRPC-style remote command handling (GrpcServer) |
-| FastEndpoints.Messaging.Core | 7.2.0 | Shared command/result contracts (GrpcServer.Contracts) |
-| FastEndpoints.Generator | 7.2.0 | Source generator for endpoint discovery |
+| FastEndpoints.Security | 8.1.0 | JWT token generation and validation (IdentityApi) |
+| FastEndpoints.Messaging.Remote | 8.1.0 | gRPC-style remote command handling (GrpcServer) |
+| FastEndpoints.Messaging.Core | 8.1.0 | Shared command/result contracts (GrpcServer.Contracts) |
+| FastEndpoints.Generator | 8.1.0 | Source generator for endpoint discovery |
 | FastEndpoints.ClientGen.Kiota | 8.1.0 | API client generation (C#, TypeScript) |
 | FastEndpoints.Testing | 7.2.0 | Integration test support |
 
@@ -76,23 +76,23 @@
 |-----------|---------|---------|
 | Blazor Server | 10.0 | Server-side interactive rendering |
 | Blazor WebAssembly | 10.0 | Client-side interactive rendering |
-| MudBlazor | 8.x | Material Design UI component library |
-| MudBlazor.Translations | 2.x | MudBlazor localization support |
+| MudBlazor | 8.15.0 | Material Design UI component library |
+| MudBlazor.Translations | 2.7.0 | MudBlazor localization support |
 
 ## Testing
 
 | Technology | Version | Purpose |
 |-----------|---------|---------|
-| xUnit | 2.9.x | Test framework (Architecture.Tests) |
-| xUnit v3 | 3.x | Test framework (Integration.Tests) |
-| NUnit | 4.x | Test framework (Unit.Tests) |
+| xUnit | 2.9.3 | Test framework (Architecture.Tests) |
+| xUnit v3 | 3.2.2 | Test framework (Integration.Tests) |
+| NUnit | 4.4.0 | Test framework (Unit.Tests) |
 | NetArchTest.Rules | 1.3.2 | Architecture rule validation |
-| FluentAssertions | 8.x | Fluent assertion library |
-| FakeItEasy | 9.x | Mocking framework |
-| Shouldly | 4.x | Assertion library |
-| Bogus | 35.x | Fake data generation |
-| coverlet.collector | 6.x | Code coverage collection |
-| Microsoft.NET.Test.Sdk | 18.x | .NET test infrastructure |
+| FluentAssertions | 8.8.0 | Fluent assertion library |
+| FakeItEasy | 9.0.1 | Mocking framework |
+| Shouldly | 4.3.0 | Assertion library |
+| Bogus | 35.6.5 | Fake data generation |
+| coverlet.collector | 8.0.1 | Code coverage collection |
+| Microsoft.NET.Test.Sdk | 18.0.1 | .NET test infrastructure |
 
 ## Infrastructure & DevOps
 
